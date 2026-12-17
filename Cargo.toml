@@ -1,0 +1,24 @@
+[package]
+name = "ram_cleaner"
+version = "0.1.0"
+edition = "2021"
+description = "Lightweight Windows 5-in-1 RAM cleaner (Terminal CLI + Always-on-Top Floaty Widget)"
+
+[lib]
+name = "ram_cleaner"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ram_cleaner_cli"
+path = "src/bin/ram_cleaner_cli.rs"
+
+[[bin]]
+name = "ram_cleaner_widget"
+path = "src/bin/ram_cleaner_widget.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
